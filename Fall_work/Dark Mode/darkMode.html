@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Dark Mode</title>
+  <!-- CSS STYLES: Define how the page looks in dark and light modes -->
+  <style>
+    /* DEFAULT DARK MODE STYLES
+       These styles apply to the body by default when the page loads */
+    body {
+      background: #0A0A0A;  /* Dark background color (almost black) */
+      color: #FFEC02;        /* Yellow text color */
+    }
+    /* LIGHT MODE STYLES
+       When the body has the class "light-mode", these styles override the default
+       The CSS selector "body.light-mode" means "body element with class light-mode" */
+    body.light-mode {
+      background: #FFFBE0;  /* Light yellowish background */
+      color: #E33434;        /* Red text color */
+    }
+  </style>
+</head>
+<!-- BODY TAG: Contains all visible content on the page -->
+<body>
+  <h2>Dark Mode Example</h2>
+  <!-- BUTTON: When clicked, it calls the toggleMode() function
+       The id="modeBtn" allows us to find this button in JavaScript -->
+  <button onclick="toggleMode()" id="modeBtn">:sun_with_face: Light Mode</button>
+  <p>This is my text!</p>
+  <!-- JAVASCRIPT: Contains the function that makes the toggle work -->
+  <script>
+    // TOGGLE FUNCTION: This function runs every time the button is clicked
+    function toggleMode() {
+      // STEP 1: Toggle the "light-mode" class on the body element
+      // - If the class exists, it removes it (switches to dark mode)
+      // - If the class doesn't exist, it adds it (switches to light mode)
+      document.body.classList.toggle('light-mode');
+      // STEP 2: Update the button text to match the current mode
+      // First, get a reference to the button element by its id
+      const btn = document.getElementById("modeBtn");
+      // STEP 3: Check if the body currently has the "light-mode" class
+      if(document.body.classList.contains('light-mode')) {
+        // If we're in light mode, show the dark mode button
+        btn.innerText = ":new_moon_with_face: Dark Mode";
+      } else {
+        // If we're in dark mode, show the light mode button
+        btn.innerText = ":sun_with_face: Light Mode";
+      }
+    }
+  </script>
+</body>
+</html>
